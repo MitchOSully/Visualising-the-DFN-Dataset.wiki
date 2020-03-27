@@ -48,5 +48,5 @@ None
 ## Calls
 None
 ## Called By
-* The 'X' button on in the lower-right corner of the screen.
+* The 'X' button in the lower-right corner of the screen.
 
