@@ -1,7 +1,7 @@
-# MasterScript.cs
+# Summary
 Executes the `start()` and `update()` functions in other programs in a desired order. 
 
-## Public global variables
+# Public global variables
 ### `DateHelper helperScript`
 ### `BodyPlotter plotterScript`
 ### `ScreenMaster screenScript`
@@ -9,27 +9,44 @@ Executes the `start()` and `update()` functions in other programs in a desired o
 
 These are all references to other scripts in the program.
 
-## `void Start()`
+# `void Start()`
 Calls the `start()` functions of the 4 other scripts in the desired order.
 Executed before frame 1 for setting up the game.
-### Params
+## Params
 None
-### Returns
+## Returns
 None
+## Calls
+* `DateHelper.start()`
+* `BodyPlotter.start()`
+* `ScreenMaster.start()`
+* `CameraController.start()`
+## Called By
+* **Unity System**
 
-## `void Update()`
+# `void Update()`
 Calls the `update()` functions of 3 other scripts in the desired order.
 Executed every frame.
-### Params
+## Params
 None
-### Returns
+## Returns
 None
+## Calls
+* `BodyPlotter.update()`
+* `ScreenMaster.update()`
+* `CameraController.update()`
+## Called By
+* **Unity System**
 
-## `public void quitGame()`
+# `public void quitGame()`
+**GUI Method**
 Quits the game.
-Called when the quit button on the screen is pressed.
-### Params
+## Params
 None
-### Returns 
+## Returns 
 None
+## Calls
+None
+## Called By
+* The 'X' button on in the lower-right corner of the screen.
 
