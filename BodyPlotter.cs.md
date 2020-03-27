@@ -1,4 +1,4 @@
-# Summary
+# Summary <a name="summary"/>
 The backbone of the operation. It takes care of several important things:
 
 * Reading data from CSV files.
@@ -9,7 +9,20 @@ The backbone of the operation. It takes care of several important things:
 * Resizing halos and orbit lines according to camera distance every frame.
 * Activates / Reactivates bodies and orbit lines when a button is pressed on the GUI system. This script should be assigned to an empty GameObject.
 
-# Public global variables
+# List of Functions
+[Public Global Variables](#publicglobalvariables)  
+[Private Global Variables](#privateglobalvariables)
+
+[`void start()`](#start)  
+[`void update()`](#update)  
+[`void makePlanets()`](#makePlanets)  
+[`void makeMeteoroids()`](#makeMeteoroids)  
+[`void updatePlanets()`](#updatePlanets)  
+[`void updateMeteoroids()`](#updateMeteoroids)  
+[`void createLine(GameObject body, string type)`](#createLine)  
+
+
+# Public global variables <a name = "publicglobalvariables">
 ### `Datehelper helper`
 Allows access to helper functions in DateHelper script.
 
@@ -47,7 +60,7 @@ Default is `false`.
 Tells program if user is currently moving the camera (dragging or scrolling).  
 _Note: This can possibly be removed_
 
-# Private global variables
+# Private global variables <a name = "privateglobalvariables">
 ### `GameObject[] planets, meteoroids`
 Arrays of the planet and meteoroid GameObjects in the scene.
 
@@ -60,7 +73,7 @@ Each array element is a List of lines in a planet CSV file.
 Each list entry is a Dictionary of elements in a line. The keys are the column names (specified in the first line of the file) and the entries are the values in that column on the given line.  
 _Note: This may not need to be global_
 
-# `void start()`
+# `void start()` <a name = "start">
 Sets the global variable `totalDays`.  
 Calls functions to create planets and meteoroids.
 
@@ -77,7 +90,7 @@ None
 ## Called By
 * `MasterScript.Start()`
 
-# `void update()`
+# `void update()` <a name = "update">
 Increments the `daysElapsed` variable.  
 Calls functions to update planets and meteoroids.
 
@@ -94,7 +107,7 @@ None
 ## Called By
 * `MasterScript.Update()`
 
-# `void makePlanets()`
+# `void makePlanets()` <a name = "makePlanets">
 Reads the CSV planet files and assigns values to the planet scripts.
 
 Instantiates all planets in their initial positions along with their orbital lines. 
@@ -115,7 +128,7 @@ None
 ## Called by
 * `start()`
 
-# `void makeMeteoroids()`
+# `void makeMeteoroids()` <a name = "makeMeteoroids">
 Reads the CSV meteoroid file and assigns values to the meteoroid scripts.
 
 Instantiates all meteoroids in their initial positions along with their orbital lines. 
@@ -181,8 +194,10 @@ None
 In charge of calculating positions for the solid orbit line and the fade-away trail line of the imported body. It gives these positions to the solid orbit line (a child of the body) and the body's script.
 
 ## Params
-* `GameObject body` Reference to the planet or meteoroid that we are assigning orbit lines to.
-* `string type` Tells us if it's a planet or meteoroid. We get the appropriate component and values based off this.
+| Name | Type | Description |
+| --- | --- | --- |
+| `body` | `GameObject` | Reference to the planet or meteoroid that we are assigning orbit lines to. |
+| `type` | `string` | Tells us if it's a planet or meteoroid. We get the appropriate component and values based off this. |
 
 ## Returns 
 None
