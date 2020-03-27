@@ -40,6 +40,7 @@ None
 
 # `public void quitGame()`
 **GUI Method**
+
 Quits the game.
 ## Params
 None
