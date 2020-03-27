@@ -37,6 +37,7 @@ The backbone of the operation. It takes care of several important things:
 [`void planetLinesFADE(bool isOn)`](#planetLinesFADE)  
 [`void planetLinesSOLID(bool isOn)`](#planetLinesSOLID)  
 [`void planetLinesOFF(bool isOn)`](#planetLinesOFF)  
+[`void meteoroidLinesFADE(bool isOn)`](#meteoroidLinesFADE)  
 [`void meteoroidLinesSOLID(bool isOn)`](#meteoroidLinesSOLID)  
 [`void meteoroidLinesOFF(bool isOn)`](#meteoroidLinesOFF)  
 [`void planetScaleAUTO(bool isOn)`](#planetScaleAUTO)  
@@ -276,7 +277,7 @@ None
 * [`skipToDay(float newJD)`](#skipToDay)
 
 # `void resize(GameObject body, string type)` <a name = "resize">
-Alters the size of the halos, sphere colliders and orbit lines of the imported body according to its distance from the camera. 
+Alters the size of the halo, sphere-collider and orbit line of the imported body according to its distance from the camera. 
 
 Called every frame.
 
@@ -349,43 +350,178 @@ None
 None
 
 ## Called By
-
+* The pause button at the top-middle of the screen.
 
 # `void resumeGame()` <a name = "resumeGame">
+**GUI Method**
+
+Sets the `paused` variable to false.
+
+## Params
+None
+
+## Calls
+None
+
+## Called By
+* The play button at the top-middle of the screen.
 
 # `void changeYear(float newJD)` <a name = "changeYear">
+**GUI Method**
+
+If the game is paused, calls `skipToDay` with the new JD. 
+
+## Params
+| Name | Type | Description |
+| --- | --- | --- |
+| `newJD` | `float` | The new date in Julian Days. |
+
+## Calls
+* [`skipToDay(float newJD)`](#skipToDay)
+
+## Called By
+* The time-slider that spans the top of the screen.
 
 # `void planetsON(bool isOn)` <a name = "planetsON">
+**GUI Method**
+
+Makes all the planet GameObjects active (visible).
+
+## Called By
+* The 'Planets On' toggle in the 'Settings' panel.
 
 # `void planetsOFF(bool isOn)` <a name = "planetsOFF">
+**GUI Method**
+
+Makes all the planet GameObjects inactive (invisible).
+
+## Called By
+* The 'Planets Off' toggle in the 'Settings' panel.
 
 # `void meteoroidsON(bool isOn)` <a name = "meteoroidsON">
+**GUI Method**
+
+Makes all the meteoroid GameObjects active.
+
+## Called By
+* The 'Meteoroids On' toggle in the 'Settings' panel.
 
 # `void meteoroidsOFF(bool isOn)` <a name = "meteoroidsOFF">
+**GUI Method**
+
+Makes all the meteoroid GameObjects inactive.
+
+## Called By
+* The 'Meteoroids Off' toggle in the 'Settings' panel.
 
 # `void planetLinesFADE(bool isOn)` <a name = "planetLinesFADE">
+**GUI Method**
+
+If toggle is being switched on, activates all planets' fade orbit lines. If being switched off, deactivates them.
+
+## Called By
+* The 'Planet Lines Fade' toggle in 'Settings' panel.
 
 # `void planetLinesSOLID(bool isOn)` <a name = "planetLinesSOLID">
+**GUI Method**
+
+If toggle is being switched on, activates all planets' solid orbit lines. If being switched off, deactivates them.
+
+## Called By
+* The 'Planet Lines Solid' Toggle in 'Settings' panel.
 
 # `void planetLinesOFF(bool isOn)` <a name = "planetLinesOFF">
+**GUI Method**
+
+Deactivates all planets' solid and fade orbit lines.
+
+## Called By
+* The 'Planet Lines Off' toggle in 'Settings' panel.
+
+# `void meteoroidLinesFADE(bool isOn)` <a name = "meteoroidLinesFADE">
+
+If toggle is being switched on, activates all meteoroids' fade orbit lines. If being switched off, deactivates them.
+
+## Called By
+* The 'Meteoroid Lines Fade' toggle in 'Settings' panel.
 
 # `void meteoroidLinesSOLID(bool isOn)` <a name = "meteoroidLinesSOLID">
+**GUI Method**
+
+If toggle is being switched on, activates all meteoroids' solid orbit lines. If being switched off, deactivates them.
+
+## Called By
+* The 'Meteoroid Lines Solid' toggle in 'Settings' panel.
 
 # `void meteoroidLinesOFF(bool isOn)` <a name = "meteoroidLinesOFF">
+**GUI Method**
+
+Deactivates all meteoroids' solid and fade orbit lines.
+
+## Called By
+* The 'Meteoroid Lines Off' toggle in 'Settings' panel.
 
 # `void planetScaleAUTO(bool isOn)` <a name = "planetScaleAUTO">
+**GUI Method**
+
+Sets the sizes of all planets to a predetermined size that is visually appealing.
+
+## Called By
+* The 'Planet Scale Auto' toggle in 'Settings' panel.
 
 # `void planetScaleREAL(bool isOn)` <a name = "planetScaleREAL">
+**GUI Method**
+
+Sets the sizes of all planets to a size that is accurate with respect to the distances between them (this renders them invisible since they are smaller than a single pixel).
+
+## Called By
+* The 'Planet Scale Real' toggle in 'Settings' panel.
 
 # `void planetScaleCUSTOM(float inScale)` <a name = "planetScaleCUSTOM">
+**GUI Method**
+
+Sets the sizes of all planets to their AUTO sizes multiplied by `inScale`.
+
+## Called By
+* The slider bar under 'Planet Scale' in 'Settings' panel.
 
 # `void sunScaleAUTO(bool isOn)` <a name = "sunScaleAUTO">
+**GUI Method**
+
+Sets the size of the sun to a predetermined size that is visually appealing.
+
+## Called By
+* The 'Sun Scale Auto' toggle in 'Settings' panel.
 
 # `void sunScaleREAL(bool isOn)` <a name = "sunScaleREAL">
+**GUI Method**
+
+Sets the size of the sun to a size that is accurate with respect to the distances between bodies.
+
+## Called By
+* The 'Sun Scale Real' toggle in 'Settings' panel.
 
 # `void sunScaleCUSTOM(float inScale)` <a name = "sunScaleCUSTOM">
+**GUI Method**
+
+Sets the size of the sun to its AUTO size multiplied by `inScale`.
+
+## Called By
+* The slider bar under 'Sun Scale' in 'Settings' panel.
 
 # `void meteorScaleAUTO(bool isOn)` <a name = "meteorScaleAUTO">
+**GUI Method**
+
+Sets the sizes of all meteoroid halos to a predetermined size that is visually appealing.
+
+## Called By
+* The 'Meteoroid Scale Auto' toggle in 'Settings' panel.
 
 # `void meteorScaleCUSTOM(float inScale)` <a name = "meteorScaleCUSTOM">
+**GUI Method**
+
+Sets the sizes of all meteoroid halos to the AUTO size multiplied by `inScale`.
+
+## Called By
+* The slider bar under 'Meteoroid Scale' in 'Settings' panel.
 
