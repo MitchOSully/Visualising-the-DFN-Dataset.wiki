@@ -20,6 +20,33 @@ The backbone of the operation. It takes care of several important things:
 [`void updatePlanets()`](#updatePlanets)  
 [`void updateMeteoroids()`](#updateMeteoroids)  
 [`void createLine(GameObject body, string type)`](#createLine)  
+[`void updateTrail(GameObject body, string type)`](#updateTrail)  
+[`void checkCollision(GameObject meteoroid)`](#checkCollision)  
+[`void resize(GameObject body, string type)`](#resize)  
+[`float getDistanceY(GameObject body)`](#getDistanceY)  
+[`void skipToDay(float newJD)`](#skipToDay)  
+
+##### GUI Functions:
+[`void pauseGame()`](#pauseGame)  
+[`void resumeGame()`](#resumeGame)  
+[`void changeYear(float newJD)`](#changeYear)  
+[`void planetsON(bool isOn)`](#planetsON)  
+[`void planetsOFF(bool isOn)`](#planetsOFF)  
+[`void meteoroidsON(bool isOn)`](#meteoroidsON)  
+[`void meteoroidsOFF(bool isOn)`](#meteoroidsOFF)  
+[`void planetLinesFADE(bool isOn)`](#planetLinesFADE)  
+[`void planetLinesSOLID(bool isOn)`](#planetLinesSOLID)  
+[`void planetLinesOFF(bool isOn)`](#planetLinesOFF)  
+[`void meteoroidLinesSOLID(bool isOn)`](#meteoroidLinesSOLID)  
+[`void meteoroidLinesOFF(bool isOn)`](#meteoroidLinesOFF)  
+[`void planetScaleAUTO(bool isOn)`](#planetScaleAUTO)  
+[`void planetScaleREAL(bool isOn)`](#planetScaleREAL)  
+[`void planetScaleCUSTOM(float inScale)`](#planetScaleCUSTOM)  
+[`void sunScaleAUTO(bool isOn)`](#sunScaleAUTO)  
+[`void sunScaleREAL(bool isOn)`](#sunScaleREAL)  
+[`void sunScaleCUSTOM(float inScale)`](#sunScaleCUSTOM)  
+[`void meteorScaleAUTO(bool isOn)`](#meteorScaleAUTO)  
+[`void meteorScaleCUSTOM(float inScale)`](#meteorScaleCUSTOM)  
 
 
 # Public global variables <a name = "publicglobalvariables">
@@ -84,8 +111,8 @@ None
 None
 
 ## Calls
-* `makePlanets()`
-* `makeMeteoroids()`
+* [`makePlanets()`](#makePlanets)
+* [`makeMeteoroids()`](#makeMeteoroids)
 
 ## Called By
 * `MasterScript.Start()`
@@ -101,8 +128,8 @@ None
 None
 
 ## Calls
-* `updatePlanets()`
-* `updateMeteoroids()`
+* [`updatePlanets()`](#updatePlanets)
+* [`updateMeteoroids()`](#updateMeteoroids)
 
 ## Called By
 * `MasterScript.Update()`
@@ -119,14 +146,14 @@ None
 None
 
 ## Calls
-* `createLine(GameObject body, string type)`
 * `CSVReader.Read(string fileName)`
 * `PlanetInfo.setConstants()`
 * `PlanetInfo.getPositionAt(double JD)`
+* [`createLine(GameObject body, string type)`](#createLine)
 * `PlanetInfo.setInfoText()`
 
 ## Called by
-* `start()`
+* [`start()`](#start)
 
 # `void makeMeteoroids()` <a name = "makeMeteoroids">
 Reads the CSV meteoroid file and assigns values to the meteoroid scripts.
@@ -140,18 +167,18 @@ None
 None
 
 ## Calls
-* `createLine(GameObject body, string type)`
 * `CSVReader.Read(string fileName)`
 * `MeteoroidInfo.setM0(double vu0)`
 * `MeteoroidInfo.setConstants()`
 * `MeteoroidInfo.setInfoText()`
 * `MeteoroidInfo.calculateCrashPosition(double vu0)`
 * `MeteoroidInfo.getPositionAt(double JD)`
+* [`createLine(GameObject body, string type)`](#createLine)
 
 ## Called By
-* `start()`
+* [`start()`](#start)
 
-# `void updatePlanets()`
+# `void updatePlanets()` <a name = "updatePlanets">
 Puts planets and their trails in the positions corresponding to the current day.
 
 Also resizes the planets' lines and halos according to the camera distance.
@@ -164,13 +191,13 @@ None
 
 ## Calls
 * `PlanetInfo.getPositionAt(double JD)`
-* `updateTrail(GameObject body, string type)`
-* `resize(GameObject body, string type)`
+* [`updateTrail(GameObject body, string type)`](#updateTrail)
+* [`resize(GameObject body, string type)`](#resize)
 
 ## Called By 
-* `update()`
+* [`update()`](#update)
 
-# `void updateMeteoroids()`
+# `void updateMeteoroids()` <a name = "updateMeteoroids">
 Puts meteoroids and their trails in the positions corresponding to the current day. Also must check if the current day is past the meteoroid's crash date.
 
 Also resizes lines and halos.
@@ -182,15 +209,15 @@ None
 None
 
 ## Calls
-* `checkCollision(GameObject meteoroid)`
-* `updateTrail(GameObject body, string type)`
-* `resize(GameObject body, string type)`
+* [`checkCollision(GameObject meteoroid)`](#checkCollision)
 * `MeteoroidInfo.getPositionAt(double JD)`
+* [`updateTrail(GameObject body, string type)`](#updateTrail)
+* [`resize(GameObject body, string type)`](#resize)
 
 ## Called By
-* `update()`
+* [`update()`](#update)
 
-# `void createLine(GameObject body, string type)`
+# `void createLine(GameObject body, string type)` <a name = "createLine">
 In charge of calculating positions for the solid orbit line and the fade-away trail line of the imported body. It gives these positions to the solid orbit line (a child of the body) and the body's script.
 
 ## Params
@@ -207,56 +234,158 @@ None
 * `MeteoroidInfo.getPositionAt(double JD)`
 
 ## Called By
-* `makePlanets()`
-* `makeMeteoroids()`
+* [`makePlanets()`](#makePlanets)
+* [`makeMeteoroids()`](#makeMeteoroids)
 
-# `void updateTrail(GameObject body, string type)`
+# `void updateTrail(GameObject body, string type)` <a name = "updateTrail">
+Gives the newest positions to the trail of the imported body.
 
-# `void checkCollision(GameObject meteoroid)`
+## Params
+| Name | Type | Description |
+| --- | --- | --- |
+| `body` | `GameObject` | Reference to the planet or meteoroid that the orbit trail belongs to. |
+| `type` | `string` | Tells us if it's a planet or meteoroid. We get the appropriate component based on this. |
 
-# `void resize(GameObject body, string type)`
+## Returns 
+None
 
-# `float getDistanceY(GameObject body)`
+## Calls
+None 
 
-# `void skipToDay(float newJD)`
+## Called By 
+* [`updatePlanets()`](#updatePlanets)
+* [`updateMeteoroids()`](#updateMeteoroids)
+* [`skipToDay(float newJD)`](#skipToDay)
 
-# `void pauseGame()`
+# `void checkCollision(GameObject meteoroid)` <a name = "checkCollision">
+Checks if the current time is past the imported meteoroid's crash date. If it is, then it sets the position of the meteoroid to its crash position, deactivates its trail and changes its colour to red. If it isn't, it reactivates the trail and sets the colour to white.
 
-# `void resumeGame()`
+## Params
+| Name | Type | Description |
+| --- | --- | --- |
+| `meteoroid` | `GameObject` | Reference to the meteoroid we're checking. |
 
-# `void changeYear(float newJD)`
+## Returns
+None
 
-# `void planetsON(bool isOn)`
+## Calls
+None
 
-# `void planetsOFF(bool isOn)`
+## Called By 
+* [`updateMeteoroids()`](#updateMeteoroids)
+* [`skipToDay(float newJD)`](#skipToDay)
 
-# `void meteoroidsON(bool isOn)`
+# `void resize(GameObject body, string type)` <a name = "resize">
+Alters the size of the halos, sphere colliders and orbit lines of the imported body according to its distance from the camera. 
 
-# `void meteoroidsOFF(bool isOn)`
+Called every frame.
 
-# `void planetLinesFADE(bool isOn)`
+## Params
+| Name | Type | Description |
+| --- | --- | --- |
+| `body` | `GameObject` | Reference to the planet or meteoroid that we are resizing. |
+| `type` | `string` | Tells us if it's a planet or meteoroid. We get the appropriate component according to this. |
 
-# `void planetLinesSOLID(bool isOn)`
+## Returns
+None
 
-# `void planetLinesOFF(bool isOn)`
+## Calls
+* [`getDistanceY(GameObject body)`](#getDistanceY)
 
-# `void meteoroidLinesSOLID(bool isOn)`
+## Called By
+* [`updatePlanets()`](#updatePlanets)
+* [`updateMeteoroids()`](#updateMeteoroids)
 
-# `void meteoroidLinesOFF(bool isOn)`
+# `float getDistanceY(GameObject body)` <a name = "getDistanceY">
+Calculates the y-component of the distance between camera and body. The y-direction is perpendicular to the solar system plane.
 
-# `void planetScaleAUTO(bool isOn)`
+## Params
+| Name | Type | Description |
+| --- | --- | --- |
+| `body` | `GameObject` | Reference to the body that we are calculating the distance to. |
 
-# `void planetScaleREAL(bool isOn)`
+## Returns
+| Name | Type | Description |
+| --- | --- | --- |
+| `yDist` | `double` | The y-component of the distance between body and camera. |
 
-# `void planetScaleCUSTOM(float inScale)`
+## Calls
+None
 
-# `void sunScaleAUTO(bool isOn)`
+## Called By
+* [`resize(GameObject body, string type)`](#resize)
 
-# `void sunScaleREAL(bool isOn)`
+# `void skipToDay(float newJD)` <a name = "skipToDay">
+Moves all planets and meteoroids to their positions according to `newJD`. 
 
-# `void sunScaleCUSTOM(float inScale)`
+Called on the pause screen when the time is changed by a GUI element.
 
-# `void meteorScaleAUTO(bool isOn)`
+## Params
+| Name | Type | Description | 
+| --- | --- | --- | 
+| `newJD` | `float` | The new date in Julian Days (JD) |
 
-# `void meteorScaleCUSTOM(float inScale)`
+## Returns
+None
+
+## Calls
+* `PlanetInfo.getPositionAt(double JDay)`
+* [`updateTrail(GameObject body, string type)`](#updateTrail)
+* [`checkCollision(GameObject meteoroid)`](#checkCollision)
+* `MeteoroidInfo.getPositionAt(double JDay)`
+
+## Called By
+* [`changeYear(float newJD)`](#changeYear)
+
+# `void pauseGame()` <a name = "pauseGame">
+**GUI Method**
+
+Sets the `paused` variable to true.
+
+## Params
+None
+
+## Calls 
+None
+
+## Called By
+
+
+# `void resumeGame()` <a name = "resumeGame">
+
+# `void changeYear(float newJD)` <a name = "changeYear">
+
+# `void planetsON(bool isOn)` <a name = "planetsON">
+
+# `void planetsOFF(bool isOn)` <a name = "planetsOFF">
+
+# `void meteoroidsON(bool isOn)` <a name = "meteoroidsON">
+
+# `void meteoroidsOFF(bool isOn)` <a name = "meteoroidsOFF">
+
+# `void planetLinesFADE(bool isOn)` <a name = "planetLinesFADE">
+
+# `void planetLinesSOLID(bool isOn)` <a name = "planetLinesSOLID">
+
+# `void planetLinesOFF(bool isOn)` <a name = "planetLinesOFF">
+
+# `void meteoroidLinesSOLID(bool isOn)` <a name = "meteoroidLinesSOLID">
+
+# `void meteoroidLinesOFF(bool isOn)` <a name = "meteoroidLinesOFF">
+
+# `void planetScaleAUTO(bool isOn)` <a name = "planetScaleAUTO">
+
+# `void planetScaleREAL(bool isOn)` <a name = "planetScaleREAL">
+
+# `void planetScaleCUSTOM(float inScale)` <a name = "planetScaleCUSTOM">
+
+# `void sunScaleAUTO(bool isOn)` <a name = "sunScaleAUTO">
+
+# `void sunScaleREAL(bool isOn)` <a name = "sunScaleREAL">
+
+# `void sunScaleCUSTOM(float inScale)` <a name = "sunScaleCUSTOM">
+
+# `void meteorScaleAUTO(bool isOn)` <a name = "meteorScaleAUTO">
+
+# `void meteorScaleCUSTOM(float inScale)` <a name = "meteorScaleCUSTOM">
 
