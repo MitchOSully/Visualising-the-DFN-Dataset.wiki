@@ -3,33 +3,35 @@ Looks after everything to do with the GUI system on the screen, which mostly ent
 
 In the Unity project, this script is added as a component to the screen canvas.
 
+TO DO: include a labelled diagram of the screen with all GUI elements.
+
 # List of Functions
 [Public Global Variables](publicGlobalVariables)  
 [Private Global Variables](privateGlobalVariables)
 
-[`void start()`](start)  
-[`void update()`](update)  
-[`void pauseGame()`](pauseGame)  
-[`void resumeGame()`](resumeGame)  
-[`void hideControls()`](hideControls)  
-[`void showControls()`](showControls)  
-[`void controlTutorialPanel()`](controlTutorialPanel)  
-[`void controlSettingsPanel()`](controlSettingsPanel)  
-[`void displayInfoPanel(string title, string info, string citation)`](displayInfoPanel)  
-[`void closeInfoPanel()`](closeInfoPanel)  
-[`void changeSpeed(float inSliderValue)`](changeSpeed)  
-[`void setUsingTimeSlider(bool inUsingTimeSlider)`](setUsingTimeSlider)  
-[`void changeDateLive(string newDate)`](changeDateLive)  
-[`void changeDateEnd(string newDate)`](changeDateEnd)  
-[`void displayErrorMessage(string message)`](displayErrorMessage)  
-[`void planetScaleAUTO(bool isOn)`](planetScaleAUTO)  
-[`void planetScaleREAL(bool isOn)`](planetScaleREAL)  
-[`void planetScaleCUSTOM(float inScale)`](planetScaleCUSTOM)  
-[`void sunScaleAUTO(bool isOn)`](sunScaleAUTO)  
-[`void sunScaleREAL(bool isOn)`](sunScaleREAL)  
-[`void sunScaleCUSTOM(float inScale)`](sunScaleCUSTOM)  
-[`void meteorScaleAUTO(bool isOn)`](meteorScaleAUTO)  
-[`void meteorScaleCUSTOM(float inScale)`](meteorScaleCUSTOM)  
+[`void start()`](#start)  
+[`void update()`](#update)  
+[`void pauseGame()`](#pauseGame)  
+[`void resumeGame()`](#resumeGame)  
+[`void hideControls()`](#hideControls)  
+[`void showControls()`](#showControls)  
+[`void controlTutorialPanel()`](#controlTutorialPanel)  
+[`void controlSettingsPanel()`](#controlSettingsPanel)  
+[`void displayInfoPanel(string title, string info, string citation)`](#displayInfoPanel)  
+[`void closeInfoPanel()`](#closeInfoPanel)  
+[`void changeSpeed(float inSliderValue)`](#changeSpeed)  
+[`void setUsingTimeSlider(bool inUsingTimeSlider)`](#setUsingTimeSlider)  
+[`void changeDateLive(string newDate)`](#changeDateLive)  
+[`void changeDateEnd(string newDate)`](#changeDateEnd)  
+[`void displayErrorMessage(string message)`](#displayErrorMessage)  
+[`void planetScaleAUTO(bool isOn)`](#planetScaleAUTO)  
+[`void planetScaleREAL(bool isOn)`](#planetScaleREAL)  
+[`void planetScaleCUSTOM(float inScale)`](#planetScaleCUSTOM)  
+[`void sunScaleAUTO(bool isOn)`](#sunScaleAUTO)  
+[`void sunScaleREAL(bool isOn)`](#sunScaleREAL)  
+[`void sunScaleCUSTOM(float inScale)`](#sunScaleCUSTOM)  
+[`void meteorScaleAUTO(bool isOn)`](#meteorScaleAUTO)  
+[`void meteorScaleCUSTOM(float inScale)`](#meteorScaleCUSTOM)  
 
 # Public Global Variables <a name = "publicGlobalVariables">
 ### `BodyPlotter plotterScript`
@@ -128,32 +130,239 @@ This panel is displayed when the user right-clicks on a planet or meteoroid. It 
 Tells us if the time-slider (a GUI element that changes time) is being used. 
 
 # `void start()` <a name = "start">
+If `showMeteorLines` in `BodyPlotter` is false, then it deactivates the 'meteor lines' panel in the settings window and replaces it with the 'meteor lines gone' panel.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* `MasterScript.Start()`
 
 # `void update()` <a name = "update">
+Updates the current time displayed in the date input-box (top-right corner) and the time slider (spans top of screen). 
+
+If the game is in play mode, updates time in both places. If game is in pause mode but we're using the time slider, only updates time in date input-box. If game is paused and we're not using the slider, nothing is updated.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+* `DateHelper.daysToDate(int daysElapsed)`
+
+## Called By
+* `MasterScript.Update()`
 
 # `void pauseGame()` <a name = "pauseGame">
+Deactivates pause button and activates play button. Also makes the date input-box and time-slider interactable.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* The pause button at top-centre of screen.
 
 # `void resumeGame()` <a name = "resumeGame">
+Deactivates play button and activates pause button. Also makes the date input-box and time-slider uninteractable.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* The play button at top-centre of screen.
 
 # `void hideControls()` <a name = "hideControls">
+Deactivates 'hide controls' button and activates 'show controls' button. Also deactivates the following panels:
+* Top-left panel.
+* Top-right panel.
+* Top-centre panel.
+* Tutorial panel.
+* Settings panel.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+The 'hide controls' button in lower right corner.
 
 # `void showControls()` <a name = "showControls">
+Deactivates 'show controls' button and activates 'hide controls' button. Also activates the following panels:
+* Top-left panel.
+* Top-right panel.
+* Top-centre panel.
+
+## Params
+None
+
+## Returns 
+None
+
+## Calls
+None
+
+## Called By
+* The 'show controls' button in lower-right corner.
 
 # `void controlTutorialPanel()` <a name = "controlTutorialPanel">
+If the tutorial panel is not active, it activates it. If it is, it deactivates it. Also deactivates the settings panel in both cases.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* The tutorial '?' button in lower-right corner.
 
 # `void controlSettingsPanel()` <a name = "controlSettingsPanel">
+If settings panel is not active, it activates it. If it is, it deactivates it. Also deactivates the tutorial panel in both cases.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* The settings button (cog symbol) in lower-right corner.
 
 # `void displayInfoPanel(string title, string info, string citation)` <a name = "displayInfoPanel">
+Displays a panel that shows information about a planet or meteoroid when the user right-clicks on it.
+
+## Params
+| Name | Type | Description |
+| --- | --- | --- |
+| `title` | `string` | The name of the planet or meteoroid. Shown in large font at the top of the info panel. |
+| `info` | `string` | All the information about the body in question. This text fills up the whole panel. |
+| `citation` | `string` | The source of the information. NASA if it's a planet. DFN if it's a meteoroid. Displayed in small font at the bottom of the panel. |
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* When the user right-clicks a body in the scene.
 
 # `void closeInfoPanel()` <a name = "closeInfoPanel">
+Resets the scrollbar and deactivates the info panel. Also sets `clickingActive` back to true, as well as `scrollingActive` in `CameraController`.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* The 'X' button in top-right corner of info panel.
 
 # `void changeSpeed(float inSliderValue)` <a name = "changeSpeed">
+ Updates the `daysPerFrame` value in `BodyPlotter` and the text on the speed slider.
+
+## Params
+| Name | Type | Description |
+| --- | --- | --- |
+| `inSliderValue` | `float` | The new speed selected by the slider. |
+
+## Returns 
+None
+
+## Calls
+None
+
+## Called By
+None
 
 # `void setUsingTimeSlider(bool inUsingTimeSlider)` <a name = "setUsingTimeSlider">
+Sets the value of the global variable `usingTimeSlider` to whatever is imported.
+
+## Params
+| Name | Type | Description | 
+| --- | --- | --- | 
+| `inUsingTimeSlider` | `bool` | The new value, either true or false. |
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* `SetUsingTimeSlider.OnPointerDown(PointerEventData pointerEventData)`
+* `SetUsingTimeSlider.OnPointerUp(PointerEventData pointerEventData)`
 
 # `void changeDateLive(string newDate)` <a name = "changeDateLive">
+If the input is a valid date in dd/mm/yyyy form, then it changes the value of the time slider, which in turn alters the current date.
+
+## Params
+| Name | Type | Description |
+| --- | --- | --- | 
+| `newDate` | `string` | The input of the user in the date input-box. Should be in the form "dd/mm/yyyy". |
+
+## Returns
+None
+
+## Calls
+* `DateHelper.getDateErrorMessage(int[] dateElements)`
+* `DateHelper.dateToJD(int[] dateElements)`
+
+## Called By
+* The date input-box, whenever the user edits the date (before they press 'enter').
 
 # `void changeDateEnd(string newDate)` <a name = "changeDateEnd">
+If the input is invalid, displays the 'error message' panel. If it's valid we do nothing since it was already done in [`changeDateLive`](#changeDateLive).
+
+## Params
+| Name | Type | Description | 
+| --- | --- | --- | 
+| `newDate` | `string` | The input from the date input-box. Should be in the form "dd/mm/yyyy". |
+
+## Returns
+None
+
+## Calls
+* `DateHelper.getDateErrorMessage(int[] dateElements)`
+* [`displayErrorMessage(string message)`](#displayErrorMessage)
+
+## Called By
+* The date input-box, when the user presses 'enter' while in the date input-box.
 
 # `void displayErrorMessage(string message)` <a name = "displayErrorMessage">
 
