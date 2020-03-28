@@ -382,17 +382,65 @@ None
 * [`changeDateEnd(string newDate)`](#changeDateEnd)
 
 # `void planetScaleAUTO(bool isOn)` <a name = "planetScaleAUTO">
+**GUI Method**
+
+Changes the planet scale slider value to 1 (the actual size-changing is done in [`BodyPlotter`](BodyPlotter.cs)).
+
+## Called By
+* The 'Planet Scale Auto' toggle in 'Settings' panel.
 
 # `void planetScaleREAL(bool isOn)` <a name = "planetScaleREAL">
+**GUI Method**
+
+Changes the planet scale slider value to 0 because the real planet scales are very close to 0 (the actual size-changing is done in [`BodyPlotter`](BodyPlotter.cs)).
+
+## Called By
+* The 'Planet Scale Real' toggle in 'Settings' panel.
 
 # `void planetScaleCUSTOM(float inScale)` <a name = "planetScaleCUSTOM">
+**GUI Method**
+
+Turns the auto and real toggles off and changes the text on the slider to reflect the new scale.
+
+## Called By
+* The slider bar under 'Planet Scale' in 'Settings' panel.
 
 # `void sunScaleAUTO(bool isOn)` <a name = "sunScaleAUTO">
+**GUI Method**
+
+Changes the sun scale slider value to 1 (the actual size-changing is done in [`BodyPlotter`](BodyPlotter.cs)).
+
+## Called By
+* The 'Sun Scale Auto' toggle in 'Settings' panel.
 
 # `void sunScaleREAL(bool isOn)` <a name = "sunScaleREAL">
+**GUI Method**
+
+Changes the sun scale slider value to 0 since the actual value is very close to 0 (the actual size-changing is done in [`BodyPlotter`](BodyPlotter.cs)).
+
+## Called By
+* The 'Sun Scale Real' toggle in 'Settings' panel.
 
 # `void sunScaleCUSTOM(float inScale)` <a name = "sunScaleCUSTOM">
+**GUI Method**
+
+Turns the auto and real toggles off and changes the text on the slider to reflect the new scale.
+
+## Called By
+* The slider bar under 'Sun Scale' in 'Settings' panel.
 
 # `void meteorScaleAUTO(bool isOn)` <a name = "meteorScaleAUTO">
+**GUI Method**
+
+Changes the meteoroid scale slider value to 0.3 (the actual size-changing is done in [`BodyPlotter`](BodyPlotter.cs)).
+
+## Called By
+* The 'Meteoroid Scale Auto' toggle in 'Settings' panel.
 
 # `void meteorScaleCUSTOM(float inScale)` <a name = "meteorScaleCUSTOM">
+**GUI Method**
+
+Deactivates the auto toggle and changes the text on the slider to reflect the new scale.
+
+## Called By
+* The slider bar under 'Meteoroid Scale' in 'Settings' panel.
