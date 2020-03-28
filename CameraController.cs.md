@@ -100,7 +100,7 @@ None
 ## Returns
 None
 
-##Calls
+## Calls
 * [`moveParent()`](#moveParent)
 * [`updateLocalRotation()`](#updateLocalRotation)
 * [`animateDrag()`](#animateDrag)
@@ -111,7 +111,7 @@ None
 * [`MasterScript.Update()`](MasterScript.cs#Update)
 
 # `void moveParent()` <a name = "moveParent">
-Smoothly moves the parent of the camera to the pivot GameObject. Uses Vector3.Lerp to animate the movement.
+Smoothly moves the parent of the camera to the pivot GameObject. Uses `Vector3.Lerp` to animate the movement.
 
 ## Params
 None
@@ -123,14 +123,81 @@ None
 None
 
 ## Called By
-
+* [`update()`](#update)
 
 # `void updateLocalRotation()` <a name = "updateLocalRotation">
+Updates `localRotation` according to how much the mouse is moved.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* [`update()`](#update)
 
 # `void animateDrag()` <a name = "animateDrag">
+Smoothly rotates the camera around the x- and y-axes. Uses `Quaternion.Lerp()` to animate the movement.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* [`update()`](#update)
 
 # `void updateCamDistance()` <a name = "updateCamDistance">
+Updates `camDistance` according to how much the mouse is scrolled.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* [`update()`](#update)
 
 # `void animateZoom()` <a name = "animateZoom">
+Smoothly shifts the camera backwards or forwards along the y-axis of its parent. Uses `Mathf.Lerp()` to animate the movement.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* [`update()`](#update)
 
 # `void changePivot(int selection)` <a name = "changePivot">
+Changes the GameObject assigned to `pivot` according to the imported selection.
+
+## Params
+| Name | Type | Description |
+| --- | --- | --- |
+| `selection` | `int` | An integer code representing a body in the solar system. e.g. 1=Sun, 2=Mercury, 3=Venus, etc. |
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* The drop-down menu in the top-left corner of the screen.
