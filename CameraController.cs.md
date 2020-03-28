@@ -8,12 +8,12 @@ In the Unity project, this script is assigned to the main camera.
 [Private Global Variables](#PrivateGlobalVariables)
 
 [`void start`](#start)  
-[`void update`](#update)
-[`void moveParent()`](#moveParent)
-[`void updateLocalRotation()`](#updateLocalRotation)
-[`void animateDrag()`](#animateDrag)
-[`void updateCamDistance()`](#updateCamDistance)
-[`void animateZoom()`](#animateZoom)
+[`void update`](#update)  
+[`void moveParent()`](#moveParent)  
+[`void updateLocalRotation()`](#updateLocalRotation)  
+[`void animateDrag()`](#animateDrag)  
+[`void updateCamDistance()`](#updateCamDistance)  
+[`void animateZoom()`](#animateZoom)  
 [`void changePivot(int selection)`](#changePivot)
 
 # Public Global Variables <a name = "PublicGlobalVariables">
@@ -75,10 +75,55 @@ The camera's 'transform' is a Unity component that encompasses its position and 
 The transform of the camera's parent. The camera will follow its parent. This transform will be the pivot's transform.
 
 # `void start()` <a name = "start">
+Assigns values to `cameraTransform` and `parentTransform`.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* [`MasterScript.Start()`](MasterScript.cs#Start)
 
 # `void update()` <a name = "update">
+Continuously checks for mouse input. If it registers some, then it calls necessary functions to update the location of the camera.
+
+Also updates the camera's parent Transform to match the pivot Transform every frame.
+
+## Params
+None
+
+## Returns
+None
+
+##Calls
+* [`moveParent()`](#moveParent)
+* [`updateLocalRotation()`](#updateLocalRotation)
+* [`animateDrag()`](#animateDrag)
+* [`updateCamDistance()`](#updateCamDistance)
+* [`animateZoom()`](#animateZoom)
+
+## Called By
+* [`MasterScript.Update()`](MasterScript.cs#Update)
 
 # `void moveParent()` <a name = "moveParent">
+Smoothly moves the parent of the camera to the pivot GameObject. Uses Vector3.Lerp to animate the movement.
+
+## Params
+None
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+
 
 # `void updateLocalRotation()` <a name = "updateLocalRotation">
 
