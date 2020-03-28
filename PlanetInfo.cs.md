@@ -1,0 +1,84 @@
+# Summary
+Stores information about a particular planet, most importantly its orbital elements. Also conducts calculations that convert orbital elements to a Cartesian (x,y,z) position.
+
+# List of Functions
+[Public Global Variables](#publicglobalvariables)
+
+[`void Start()`](#Start)  
+[`void setConstants()`](#setConstants)  
+[`Vector3 getPositionAt(double JDay)`](#getPositionAt)  
+[`double calculateE(double e, double M)`](#calculateE)  
+[`void setInfoText()`](#setInfoText)  
+[`double toRadians(double degree)`](#toRadians)  
+[`double toDegrees(double radian)`](#toDegrees)  
+
+# Public Global Variables <a name = "publicglobalvariables">
+### `double[] elements = new double[6]`
+
+The planet's 6 orbital elements at J2000. 
+
+### `double M0`
+
+The planet's mean anomaly at J2000. 
+
+### `double A, B, C, a, b, c`
+
+Constants of a planetary orbit. Calculated from three of the orbital elements.
+
+### `float plotScale`
+
+The scale of the Unity scene (1 AU = ? metres). Need this for calculating worldspace positions.
+
+### `float autoSize`
+
+Default scale of this particular planet. 
+
+### `float realSize`
+
+Scale of this planet that agrees with the distances between the planets.
+
+### `Vector3[] positions`
+
+An array of every position this planet will every occupy for the duration of the game at one-day increments.
+
+### `Material lineMaterial` 
+
+Coloured material to give to the orbit lines.
+
+### `int trailLength` 
+
+Number of points in the planet's trail.
+
+### `string infoText` 
+
+A (very long) string that contains all information about this planet, to be displayed in the 'info panel' in [`ScreenMaster`](ScreenMaster.cs).
+
+### `float radius`
+
+For `infoText`. The radius of the planet in kilometres. 
+
+### `float mass`
+
+For `infoText`. The mass of the planet in kilograms.
+
+### `float gravity`
+
+For `infoText`. The strength of gravity on this planet in metres per second squared.
+
+### `float period`
+
+For `infoText`. The time it takes for this planet to complete one orbit around the sun (a year) in days.
+
+# `void Start()` <a name = "Start">
+
+# `void setConstants()` <a name = "setConstants">
+
+# `Vector3 getPositionAt(double JDay)` <a name = "getPositionAt">
+
+# `double calculateE(double e, double M)` <a name = "calculateE">
+
+# `void setInfoText()` <a name = "setInfoText">
+
+# `double toRadians(double degree)` <a name = "toRadians">
+
+# `double toDegrees(double radian)` <a name = "toDegrees">
