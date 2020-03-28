@@ -148,6 +148,8 @@ Calculates the eccentric anomaly (_E_) based on a planet's eccentricity (_e_) an
 # `void setInfoText()` <a name = "setInfoText">
 Uses values already stored in the script to construct the `infoText` string. 
 
+TO DO: include picture of a planet's info panel.
+
 ## Params
 None
 
