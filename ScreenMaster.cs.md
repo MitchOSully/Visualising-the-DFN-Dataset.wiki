@@ -262,6 +262,8 @@ None
 # `void displayInfoPanel(string title, string info, string citation)` <a name = "displayInfoPanel">
 Displays a panel that shows information about a planet or meteoroid when the user right-clicks on it.
 
+TO DO: picture of info panels of planet and meteoroid.
+
 ## Params
 | Name | Type | Description |
 | --- | --- | --- |
