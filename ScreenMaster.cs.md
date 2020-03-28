@@ -1,14 +1,13 @@
 # Summary
 Looks after everything to do with the GUI system on the screen, which mostly entails displaying or hiding GUI elements when the game is paused or a button is pressed.
-[link to bodyplotter](BodyPlotter.cs#updatePlanets)
 
 In the Unity project, this script is added as a component to the screen canvas.
 
 TO DO: include a labelled diagram of the screen with all GUI elements.
 
 # List of Functions
-[Public Global Variables](publicGlobalVariables)  
-[Private Global Variables](privateGlobalVariables)
+[Public Global Variables](#publicGlobalVariables)  
+[Private Global Variables](#privateGlobalVariables)
 
 [`void start()`](#start)  
 [`void update()`](#update)  
