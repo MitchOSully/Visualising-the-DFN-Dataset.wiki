@@ -365,6 +365,21 @@ None
 * The date input-box, when the user presses 'enter' while in the date input-box.
 
 # `void displayErrorMessage(string message)` <a name = "displayErrorMessage">
+Displays the 'error message' panel when the wrong input is given to the date input-box.
+
+## Params
+| Name | Type | Description |
+| --- | --- | --- |
+| `message` | `string` | The message to display in red writing in the middle of the panel. |
+
+## Returns
+None
+
+## Calls
+None
+
+## Called By
+* [`changeDateEnd(string newDate)`](#changeDateEnd)
 
 # `void planetScaleAUTO(bool isOn)` <a name = "planetScaleAUTO">
 
