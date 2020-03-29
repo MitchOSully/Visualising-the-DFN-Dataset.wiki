@@ -100,7 +100,7 @@ None
 * [`BodyPlotter.makePlanets()`](BodyPlotter.cs#makePlanets)
 
 # `Vector3 getPositionAt(double JDay)` <a name = "getPositionAt">
-Calculates the position of the planet at the imported Julian Day (JD) based on orbital elements.
+Calculates the position of the planet at the imported Julian Day (JD) based on orbital elements and the constants `A`, `B`, `C`, `a`, `b` & `c`.
 
 Method used is from _Astronomical Algorithms_ 2nd ed. by Jean Meeus (p227).
 
