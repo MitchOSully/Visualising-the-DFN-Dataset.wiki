@@ -24,10 +24,10 @@ None
 ## Returns
 None
 ## Calls
-* `DateHelper.start()`
-* `BodyPlotter.start()`
-* `ScreenMaster.start()`
-* `CameraController.start()`
+* [`DateHelper.start()`](DateHelper.cs#start)
+* [`BodyPlotter.start()`](BodyPlotter.cs#start)
+* [`ScreenMaster.start()`](ScreenMaster.cs#start)
+* [`CameraController.start()`](CameraController.cs#start)
 ## Called By
 * **Unity System**
 
@@ -39,9 +39,9 @@ None
 ## Returns
 None
 ## Calls
-* `BodyPlotter.update()`
-* `ScreenMaster.update()`
-* `CameraController.update()`
+* [`BodyPlotter.update()`](BodyPlotter.cs#update)
+* [`ScreenMaster.update()`](ScreenMaster.cs#update)
+* [`CameraController.update()`](CameraController.cs#update)
 ## Called By
 * **Unity System**
 
