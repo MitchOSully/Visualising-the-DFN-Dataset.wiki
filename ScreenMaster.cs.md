@@ -156,7 +156,7 @@ None
 None
 
 ## Calls
-* `DateHelper.daysToDate(int daysElapsed)`
+* `DateHelper.daysToDateString(int daysElapsed)`
 
 ## Called By
 * `MasterScript.Update()`
