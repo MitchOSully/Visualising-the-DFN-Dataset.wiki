@@ -127,7 +127,7 @@ Confirms that `day` is within the proper boundaries of its `month` and `year`.
 | Name | Type | Description |
 | --- | --- | --- | 
 | `day` | `int` | The day of the month. Should be between 1 and 30/31/28/29. If not, we return false. |
-| `month` | `int` | The month. Takes values between 1 and 12. We need this to determine a upper limit for `day`. |
+| `month` | `int` | The month. Takes values between 1 and 12. We need this to determine an upper limit for `day`. |
 | `year` | `int` | The year. We need this to check if it's a leap year for the specific case of February. |
 
 ## Returns
