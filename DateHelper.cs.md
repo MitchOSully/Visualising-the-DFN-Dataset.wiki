@@ -150,6 +150,10 @@ Determines the number of days in `month`, considering the the possibility that `
 | `month` | `int` | The month. Takes values between 1 and 12. |
 | `year` | `int` | The year. For checking leap year. |
 
+## Returns
+| Name | Type | Description | 
+| --- | --- | --- |
+| `daysInMonth` | `int` | The number of days in `month`. |
 
 ## Calls
 * [`bool isALeapYear(int year)`](#isALeapYear)
