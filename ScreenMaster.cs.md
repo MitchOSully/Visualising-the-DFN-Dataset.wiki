@@ -156,7 +156,7 @@ None
 None
 
 ## Calls
-* [`DateHelper.JDToDateString(int daysElapsed)`](DateHelper.cs#JDToDateString)
+* [`DateHelper.JDToDateString(double JD)`](DateHelper.cs#JDToDateString)
 
 ## Called By
 * `MasterScript.Update()`
