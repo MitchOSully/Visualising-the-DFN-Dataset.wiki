@@ -142,7 +142,7 @@ None
 None
 
 ## Called By
-* `MasterScript.Start()`
+* [`MasterScript.Start()`](MasterScript.cs#Start)
 
 # `void update()` <a name = "update">
 Updates the current time displayed in the date input-box (top-right corner) and the time slider (spans top of screen). 
@@ -159,7 +159,7 @@ None
 * [`DateHelper.JDToDateString(double JD)`](DateHelper.cs#JDToDateString)
 
 ## Called By
-* `MasterScript.Update()`
+* [`MasterScript.Update()`](MasterScript.cs#Update)
 
 # `void pauseGame()` <a name = "pauseGame">
 Deactivates pause button and activates play button. Also makes the date input-box and time-slider interactable.
@@ -327,8 +327,8 @@ None
 None
 
 ## Called By
-* `SetUsingTimeSlider.OnPointerDown(PointerEventData pointerEventData)`
-* `SetUsingTimeSlider.OnPointerUp(PointerEventData pointerEventData)`
+* [`SetUsingTimeSlider.OnPointerDown(PointerEventData pointerEventData)`](SetUsingTimeSlider.cs#OnPointerDown)
+* [`SetUsingTimeSlider.OnPointerUp(PointerEventData pointerEventData)`](SetUsingTimeSlider.cs#OnPointerUp)
 
 # `void changeDateLive(string newDate)` <a name = "changeDateLive">
 If the input is a valid date in dd/mm/yyyy form, then it changes the value of the time slider, which in turn alters the current date.
@@ -342,8 +342,8 @@ If the input is a valid date in dd/mm/yyyy form, then it changes the value of th
 None
 
 ## Calls
-* `DateHelper.getDateErrorMessage(int[] dateElements)`
-* `DateHelper.dateToJD(int[] dateElements)`
+* [`DateHelper.getDateErrorMessage(int[] dateElements)`](DateHelper.cs#getDateErrorMessage)
+* [`DateHelper.dateToJD(int[] dateElements)`](DateHelper.cs#dateToJD)
 
 ## Called By
 * The date input-box, whenever the user edits the date (before they press 'enter').
@@ -360,7 +360,7 @@ If the input is invalid, displays the 'error message' panel. If it's valid we do
 None
 
 ## Calls
-* `DateHelper.getDateErrorMessage(int[] dateElements)`
+* [`DateHelper.getDateErrorMessage(int[] dateElements)`](DateHelper.cs#getDateErrorMessage)
 * [`displayErrorMessage(string message)`](#displayErrorMessage)
 
 ## Called By
