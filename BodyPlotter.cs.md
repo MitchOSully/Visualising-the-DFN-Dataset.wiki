@@ -116,7 +116,7 @@ None
 * [`makeMeteoroids()`](#makeMeteoroids)
 
 ## Called By
-* `MasterScript.Start()`
+* [`MasterScript.Start()`](MasterScript.cs#Start)
 
 # `void update()` <a name = "update">
 Increments the `daysElapsed` variable.  
@@ -133,7 +133,7 @@ None
 * [`updateMeteoroids()`](#updateMeteoroids)
 
 ## Called By
-* `MasterScript.Update()`
+* [`MasterScript.Update()`](MasterScript.cs#Update)
 
 # `void makePlanets()` <a name = "makePlanets">
 Reads the CSV planet files and assigns values to the planet scripts.
@@ -147,11 +147,11 @@ None
 None
 
 ## Calls
-* `CSVReader.Read(string fileName)`
-* `PlanetInfo.setConstants()`
-* `PlanetInfo.getPositionAt(double JD)`
+* [`CSVReader.Read(string fileName)`](CSVReader.cs#Read)
+* [`PlanetInfo.setConstants()`](PlanetInfo.cs#setConstants)
+* [`PlanetInfo.getPositionAt(double JD)`](PlanetInfo.cs#getPositionAt)
 * [`createLine(GameObject body, string type)`](#createLine)
-* `PlanetInfo.setInfoText()`
+* [`PlanetInfo.setInfoText()`](PlanetInfo.cs#setInfoText)
 
 ## Called by
 * [`start()`](#start)
@@ -168,12 +168,12 @@ None
 None
 
 ## Calls
-* `CSVReader.Read(string fileName)`
-* `MeteoroidInfo.setM0(double vu0)`
-* `MeteoroidInfo.setConstants()`
-* `MeteoroidInfo.setInfoText()`
-* `MeteoroidInfo.calculateCrashPosition(double vu0)`
-* `MeteoroidInfo.getPositionAt(double JD)`
+* [`CSVReader.Read(string fileName)`](CSVReader.cs#Read)
+* [`MeteoroidInfo.setM0(double vu0)`](MeteoroidInfo.cs#setM0)
+* [`MeteoroidInfo.setConstants()`](MeteoroidInfo.cs#setConstants)
+* [`MeteoroidInfo.setInfoText()`](MeteoroidInfo.cs#setInfoText)
+* [`MeteoroidInfo.calculateCrashPosition(double vu0)`](MeteoroidInfo.cs#calculateCrashPosition)
+* [`MeteoroidInfo.getPositionAt(double JD)`](MeteoroidInfo.cs#getPositionAt)
 * [`createLine(GameObject body, string type)`](#createLine)
 
 ## Called By
@@ -191,7 +191,7 @@ None
 None
 
 ## Calls
-* `PlanetInfo.getPositionAt(double JD)`
+* [`PlanetInfo.getPositionAt(double JD)`](PlanetInfo.cs#getPositionAt)
 * [`updateTrail(GameObject body, string type)`](#updateTrail)
 * [`resize(GameObject body, string type)`](#resize)
 
@@ -211,7 +211,7 @@ None
 
 ## Calls
 * [`checkCollision(GameObject meteoroid)`](#checkCollision)
-* `MeteoroidInfo.getPositionAt(double JD)`
+* [`MeteoroidInfo.getPositionAt(double JD)`](MeteoroidInfo.cs#getPositionAt)
 * [`updateTrail(GameObject body, string type)`](#updateTrail)
 * [`resize(GameObject body, string type)`](#resize)
 
@@ -231,8 +231,8 @@ In charge of calculating positions for the solid orbit line and the fade-away tr
 None
 
 ## Calls
-* `PlanetInfo.getPositionAt(double JD)`
-* `MeteoroidInfo.getPositionAt(double JD)`
+* [`PlanetInfo.getPositionAt(double JD)`](PlanetInfo.cs#getPositionAt)
+* [`MeteoroidInfo.getPositionAt(double JD)`](MeteoroidInfo.cs#getPositionAt)
 
 ## Called By
 * [`makePlanets()`](#makePlanets)
@@ -330,10 +330,10 @@ Called on the pause screen when the time is changed by a GUI element.
 None
 
 ## Calls
-* `PlanetInfo.getPositionAt(double JDay)`
+* [`PlanetInfo.getPositionAt(double JDay)`](PlanetInfo.cs#getPositionAt)
 * [`updateTrail(GameObject body, string type)`](#updateTrail)
 * [`checkCollision(GameObject meteoroid)`](#checkCollision)
-* `MeteoroidInfo.getPositionAt(double JDay)`
+* [`MeteoroidInfo.getPositionAt(double JDay)`](MeteoroidInfo.cs#getPositionAt)
 
 ## Called By
 * [`changeYear(float newJD)`](#changeYear)
