@@ -201,7 +201,7 @@ None
 None
 
 ## Calls
-* [`DateHelper.JDToDate(double JD)`](DateHelper.cs#JDToDate)
+* [`DateHelper.JDToDateString(double JD)`](DateHelper.cs#JDToDateString)
 
 ## Called By
 * [`BodyPlotter.makePlanets()`](BodyPlotter.cs#makePlanets)
