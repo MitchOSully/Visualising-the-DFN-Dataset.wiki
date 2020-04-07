@@ -278,7 +278,7 @@ None
 None
 
 ## Called By
-* When the user right-clicks a body in the scene.
+* [`InteractWithObject.OnMouseOver()`](InteractWithObject.cs#OnMouseOver)
 
 # `void closeInfoPanel()` <a name = "closeInfoPanel">
 Resets the scrollbar and deactivates the info panel. Also sets `clickingActive` back to true, as well as `scrollingActive` in `CameraController`.
