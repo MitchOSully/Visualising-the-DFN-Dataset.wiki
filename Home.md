@@ -2,7 +2,7 @@
 To do.
 
 # Documentation
-## [`MasterScript.cs`](MasterScript.cs#Start)
+## [`MasterScript.cs`](MasterScript.cs)
 ## `BodyPlotter.cs`
 ## `ScreenMaster.cs`
 ## `CameraController.cs`
