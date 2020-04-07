@@ -9,6 +9,14 @@ The code used is from [here](https://github.com/PrinzEugn/UnityScatterplot/blob/
 [`List<Dictionary<string, object>> Read(string file)`](#read)
 
 # Public Global Variables <a name = "publicglobalvariables">
+### `string SPLIT_RE`
+Definition of the delimeters via regular expressions. 
+
+### `string LINE_SPLIT_RE`
+Definition of line delimiters via regular expressions.
+
+### `char[] TRIM_CHARS`
+For trimming characters in every line.
 
 # `List<Dictionary<string, object>> Read(string file)` <a name = "read">
 Parses the CSV file into a `List` of `Dictionary`s of `object`s. Converts values into `int`s or `float`s where possible.
