@@ -378,7 +378,7 @@ Displays the 'error message' panel when the wrong input is given to the date inp
 None
 
 ## Calls
-None
+* [`ButtonFadeDisplay.Display(string message)`](ButtonFadeDisplay.cs#Display)
 
 ## Called By
 * [`changeDateEnd(string newDate)`](#changeDateEnd)
